@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E7A4D" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="كورتي" />
+  <meta name="description" content="كورتي — مواعيد ونتائج وترتيب دوري أبطال أوروبا والدوريات الخمس الكبرى والدوري المصري مع تنبيهات الماتشات." />
+  <title>كورتي — ماتشاتك وترتيب الدوريات</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <script src="./tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --k-bg: #F3F5F4;
+      --k-card: #FFFFFF;
+      --k-card-2: #EEF2F0;
+      --k-fg: #101A15;
+      --k-muted: #5A6B62;
+      --k-border: #DFE6E2;
+      --k-accent: #0E7A4D;
+      --k-accent-hover: #0B633E;
+      --k-accent-soft: rgba(14, 122, 77, 0.11);
+      --k-accent-fg: #FFFFFF;
+      --k-live: #DC2626;
+      --k-live-soft: rgba(220, 38, 38, 0.12);
+      --k-gold: #B8862D;
+      --k-gold-soft: rgba(184, 134, 45, 0.14);
+      --k-shadow: 0 2px 10px rgba(10, 30, 20, 0.05);
+      --k-font: 'IBM Plex Sans Arabic', 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --k-bg: #0B120F;
+        --k-card: #121C18;
+        --k-card-2: #1A2822;
+        --k-fg: #ECF2EE;
+        --k-muted: #8FA398;
+        --k-border: #22332C;
+        --k-accent: #1AB373;
+        --k-accent-hover: #24C984;
+        --k-accent-soft: rgba(26, 179, 115, 0.16);
+        --k-accent-fg: #04170F;
+        --k-live: #F87171;
+        --k-live-soft: rgba(248, 113, 113, 0.16);
+        --k-gold: #E5B95C;
+        --k-gold-soft: rgba(229, 185, 92, 0.16);
+        --k-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    #appRoot[data-theme="dark"] {
+      --k-bg: #0B120F;
+      --k-card: #121C18;
+      --k-card-2: #1A2822;
+      --k-fg: #ECF2EE;
+      --k-muted: #8FA398;
+      --k-border: #22332C;
+      --k-accent: #1AB373;
+      --k-accent-hover: #24C984;
+      --k-accent-soft: rgba(26, 179, 115, 0.16);
+      --k-accent-fg: #04170F;
+      --k-live: #F87171;
+      --k-live-soft: rgba(248, 113, 113, 0.16);
+      --k-gold: #E5B95C;
+      --k-gold-soft: rgba(229, 185, 92, 0.16);
+      --k-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    #appRoot[data-theme="light"] {
+      --k-bg: #F3F5F4;
+      --k-card: #FFFFFF;
+      --k-card-2: #EEF2F0;
+      --k-fg: #101A15;
+      --k-muted: #5A6B62;
+      --k-border: #DFE6E2;
+      --k-accent: #0E7A4D;
+      --k-accent-hover: #0B633E;
+      --k-accent-soft: rgba(14, 122, 77, 0.11);
+      --k-accent-fg: #FFFFFF;
+      --k-live: #DC2626;
+      --k-live-soft: rgba(220, 38, 38, 0.12);
+      --k-gold: #B8862D;
+      --k-gold-soft: rgba(184, 134, 45, 0.14);
+      --k-shadow: 0 2px 10px rgba(10, 30, 20, 0.05);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--k-bg);
+      color: var(--k-fg);
+      font-family: var(--k-font);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #appRoot {
+      min-height: 100vh;
+      background-color: var(--k-bg);
+      color: var(--k-fg);
+      font-family: var(--k-font);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .k-card {
+      background-color: var(--k-card);
+      border: 1px solid var(--k-border);
+      box-shadow: var(--k-shadow);
+    }
+
+    .k-soft {
+      background-color: var(--k-card-2);
+      color: var(--k-fg);
+    }
+
+    .k-primary {
+      background-color: var(--k-accent);
+      color: var(--k-accent-fg);
+    }
+
+    .k-btn {
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .k-btn:active {
+      transform: scale(0.96);
+    }
+
+    .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+    .safe-bottom-pad { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+
+    .bottom-nav {
+      background-color: var(--k-card);
+      border-top: 1px solid var(--k-border);
+      padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn { color: var(--k-muted); }
+    .nav-btn.active { color: var(--k-accent); }
+    .nav-btn.active .nav-pill { background-color: var(--k-accent-soft); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--k-live);
+      animation: livePulse 1.3s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .sheet-backdrop {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(2px);
+      animation: fadeIn 0.16s ease-out;
+    }
+    .sheet-panel {
+      background-color: var(--k-card);
+      border-top: 1px solid var(--k-border);
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(24px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+
+    .match-fav {
+      border-color: var(--k-gold) !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="appRoot" data-theme="auto" class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 safe-top" style="background: var(--k-card); border-bottom: 1px solid var(--k-border);">
+      <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="./icon-192.png" alt="كورتي" class="w-8 h-8 rounded-xl shrink-0" />
+          <div class="min-w-0">
+            <h1 class="text-base font-bold leading-tight">كورتي</h1>
+            <p id="headerSub" class="text-xs truncate" style="color: var(--k-muted);">الأبطال • الخمس الكبرى • الدوري المصري</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="installBtn" class="hidden k-primary k-btn px-3 py-1.5 rounded-xl text-xs font-bold">تثبيت</button>
+          <button id="refreshBtn" class="k-soft k-btn w-9 h-9 rounded-xl flex items-center justify-center" title="تحديث الماتشات">
+            <svg id="refreshIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 11-2.64-6.36L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+            </svg>
+          </button>
+          <button id="themeToggleBtn" class="k-soft k-btn w-9 h-9 rounded-xl flex items-center justify-center" title="تغيير المظهر">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="w-full max-w-2xl mx-auto flex-1">
+
+      <!-- VIEW: MATCHES -->
+      <section id="view-matches" class="px-4 pt-3 safe-bottom-pad space-y-3.5">
+        <!-- Date / Scope Switcher -->
+        <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl k-soft">
+          <button data-scope="yesterday" class="scope-btn py-2 rounded-xl text-xs font-bold transition">أمس</button>
+          <button data-scope="today" class="scope-btn py-2 rounded-xl text-xs font-bold transition">اليوم</button>
+          <button data-scope="tomorrow" class="scope-btn py-2 rounded-xl text-xs font-bold transition">غدًا</button>
+          <button data-scope="upcoming" class="scope-btn py-2 rounded-xl text-xs font-bold transition">القادمة</button>
+        </div>
+
+        <!-- League Filter Pills -->
+        <div id="leaguePills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Live / Sync Status Bar -->
+        <div id="matchesMetaBar" class="flex items-center justify-between text-xs" style="color: var(--k-muted);">
+          <span id="matchesCountLabel">جاري تحميل المباريات...</span>
+          <span id="lastUpdatedLabel"></span>
+        </div>
+
+        <!-- Matches Container -->
+        <div id="matchesList" class="space-y-3"></div>
+      </section>
+
+      <!-- VIEW: STANDINGS -->
+      <section id="view-standings" class="hidden px-4 pt-3 safe-bottom-pad space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold">ترتيب البطولات</h2>
+          <span id="standingsSeasonLabel" class="text-xs" style="color: var(--k-muted);"></span>
+        </div>
+
+        <div id="standingsLeaguePills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <div id="standingsContainer"></div>
+      </section>
+
+      <!-- VIEW: ALERTS (Notifications & Followed) -->
+      <section id="view-alerts" class="hidden px-4 pt-3 safe-bottom-pad space-y-4">
+        <div class="k-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">حالة الإشعارات</h2>
+              <p id="notifStatusText" class="text-xs mt-0.5" style="color: var(--k-muted);">اضغط لتفعيل تنبيهات الماتشات</p>
+            </div>
+            <button id="enableNotifBtn" class="k-primary k-btn px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">تفعيل</button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1" style="border-top: 1px solid var(--k-border);">
+            <button id="testNotifBtn" class="k-soft k-btn px-3 py-2 rounded-xl text-xs font-bold">جرّب إشعار دلوقتي</button>
+            <div class="flex items-center gap-1.5 mr-auto">
+              <span class="text-xs" style="color: var(--k-muted);">قبل الماتش بـ</span>
+              <select id="leadTimeSelect" class="k-soft px-2.5 py-1.5 rounded-xl text-xs font-bold outline-none" style="border: 1px solid var(--k-border);">
+                <option value="15">15 دقيقة</option>
+                <option value="30">30 دقيقة</option>
+                <option value="60">ساعة</option>
+              </select>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--k-muted);">
+            التطبيق بيبعتلك إشعار قبل الماتش وعند البداية والأهداف والنهاية طول ما التطبيق مفتوح أو في الخلفية. ولضمان منبّه حتى لو الموبايل قفل التطبيق تمامًا، استخدم زرار <strong>إضافة للتقويم</strong> جوه أي ماتش.
+          </p>
+        </div>
+
+        <!-- Followed Matches -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">ماتشات مفعّل ليها تنبيه</h2>
+            <span id="followedCount" class="text-xs" style="color: var(--k-muted);">0</span>
+          </div>
+          <div id="followedList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Favorite Teams Quick Picker -->
+        <div class="k-card rounded-3xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold">فرقك المفضلة</h2>
+            <p class="text-xs mt-0.5" style="color: var(--k-muted);">بنعلّم ماتشاتهم بلون ذهبي وبنبعتلك تنبيه ليها تلقائيًا</p>
+          </div>
+          <div id="favTeamsGrid" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: SETTINGS -->
+      <section id="view-settings" class="hidden px-4 pt-3 safe-bottom-pad space-y-4">
+        <h2 class="text-base font-bold">الإعدادات</h2>
+
+        <div class="k-card rounded-3xl p-4 space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-xs font-bold">المظهر</span>
+            <div class="flex gap-1.5">
+              <button data-settheme="auto" class="theme-opt px-3 py-1.5 rounded-xl text-xs font-bold">تلقائي</button>
+              <button data-settheme="light" class="theme-opt px-3 py-1.5 rounded-xl text-xs font-bold">فاتح</button>
+              <button data-settheme="dark" class="theme-opt px-3 py-1.5 rounded-xl text-xs font-bold">ليلي</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-xs font-bold">عرض أسماء الفرق</span>
+            <button id="toggleArabicNamesBtn" class="k-soft k-btn px-3 py-1.5 rounded-xl text-xs font-bold">عربي + أصلي</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-xs font-bold">التنبيهات</span>
+            <div class="flex gap-2 text-xs">
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input id="chkAlertGoals" type="checkbox" class="accent-[#0E7A4D]" /> الأهداف
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input id="chkAlertKickoff" type="checkbox" class="accent-[#0E7A4D]" /> البداية
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input id="chkAlertFT" type="checkbox" class="accent-[#0E7A4D]" /> النهاية
+              </label>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-2" style="border-top: 1px solid var(--k-border);">
+            <span class="text-xs font-bold">المنطقة الزمنية للمواعيد</span>
+            <span id="tzDisplay" class="text-xs font-medium" style="color: var(--k-accent);"></span>
+          </div>
+
+          <div class="pt-2" style="border-top: 1px solid var(--k-border);">
+            <button id="clearCacheBtn" class="w-full k-soft k-btn py-2.5 rounded-xl text-xs font-bold">مسح الكاش وإعادة تحميل كل البيانات</button>
+          </div>
+        </div>
+
+        <div class="k-card rounded-3xl p-4 space-y-2 text-xs leading-relaxed" style="color: var(--k-muted);">
+          <div class="font-bold text-sm" style="color: var(--k-fg);">البطولات المشمولة (الأساسيات بس)</div>
+          <p>دوري أبطال أوروبا • الدوري الإنجليزي • الدوري الإسباني • الدوري الإيطالي • الدوري الألماني • الدوري الفرنسي • الدوري المصري الممتاز.</p>
+          <p>المصادر مجانية بالكامل ومباشرة من ESPN (للأبطال والخمس الكبرى) و TheSportsDB (للدوري المصري الممتاز — يظهر أعلى 5 مراكز في جدول الترتيب بالنسخة المجانية).</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40">
+      <div class="max-w-2xl mx-auto grid grid-cols-4 px-2 pt-1.5 pb-1">
+        <button data-nav="matches" class="nav-btn active flex flex-col items-center gap-0.5 py-1">
+          <span class="nav-pill px-3.5 py-1 rounded-full transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="12 7 15.5 9.8 14.2 14 9.8 14 8.5 9.8"></polygon>
+            </svg>
+          </span>
+          <span class="text-xs font-semibold">المباريات</span>
+        </button>
+        <button data-nav="standings" class="nav-btn flex flex-col items-center gap-0.5 py-1">
+          <span class="nav-pill px-3.5 py-1 rounded-full transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 010-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 000-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+              <path d="M18 2H6v7a6 6 0 0012 0V2z"></path>
+            </svg>
+          </span>
+          <span class="text-xs font-semibold">الترتيب</span>
+        </button>
+        <button data-nav="alerts" class="nav-btn flex flex-col items-center gap-0.5 py-1 relative">
+          <span class="nav-pill px-3.5 py-1 rounded-full transition relative">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 01-3.46 0"></path>
+            </svg>
+            <span id="alertsBadgeDot" class="hidden absolute top-0.5 left-2 w-2 h-2 rounded-full" style="background: var(--k-gold);"></span>
+          </span>
+          <span class="text-xs font-semibold">تنبيهاتي</span>
+        </button>
+        <button data-nav="settings" class="nav-btn flex flex-col items-center gap-0.5 py-1">
+          <span class="nav-pill px-3.5 py-1 rounded-full transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"></path>
+            </svg>
+          </span>
+          <span class="text-xs font-semibold">الإعدادات</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MODAL: Match Detail Sheet -->
+    <div id="matchModal" class="hidden fixed inset-0 z-50 flex items-end justify-center sheet-backdrop">
+      <div class="sheet-panel w-full max-w-2xl rounded-t-3xl p-5 space-y-4">
+        <div class="w-10 h-1 rounded-full mx-auto -mt-1" style="background: var(--k-border);"></div>
+        <div class="flex items-center justify-between">
+          <span id="modalLeagueName" class="text-xs font-bold px-2.5 py-1 rounded-full" style="background: var(--k-accent-soft); color: var(--k-accent);"></span>
+          <button id="modalCloseBtn" class="k-soft k-btn w-8 h-8 rounded-full flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 items-center gap-2 py-2 text-center">
+          <div class="flex flex-col items-center gap-2 min-w-0">
+            <div id="modalHomeLogo"></div>
+            <div id="modalHomeName" class="text-sm font-bold leading-snug"></div>
+          </div>
+          <div class="space-y-1">
+            <div id="modalScore" class="text-3xl font-bold tabular-nums"></div>
+            <div id="modalStatus" class="text-xs font-semibold" style="color: var(--k-muted);"></div>
+          </div>
+          <div class="flex flex-col items-center gap-2 min-w-0">
+            <div id="modalAwayLogo"></div>
+            <div id="modalAwayName" class="text-sm font-bold leading-snug"></div>
+          </div>
+        </div>
+
+        <div id="modalMeta" class="k-soft rounded-2xl p-3 text-xs text-center space-y-1" style="color: var(--k-muted);"></div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="modalFollowBtn" class="k-primary k-btn py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5">
+            <span id="modalFollowLabel">تفعيل التنبيه</span>
+          </button>
+          <button id="modalCalendarBtn" class="k-soft k-btn py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5" style="border: 1px solid var(--k-border);">
+            <span>إضافة لتقويم الموبايل</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl text-xs font-bold shadow-lg text-center max-w-[90vw]" style="background: var(--k-fg); color: var(--k-bg);"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Leagues (Essentials Only: UCL + Big 5 + Egypt) ----------
+      const LEAGUES = [
+        { id: 'uefa.champions', name: 'دوري أبطال أوروبا', short: 'الأبطال', source: 'espn', badge: 'UCL' },
+        { id: 'eng.1', name: 'الدوري الإنجليزي', short: 'الإنجليزي', source: 'espn', badge: 'EPL' },
+        { id: 'esp.1', name: 'الدوري الإسباني', short: 'الإسباني', source: 'espn', badge: 'LAL' },
+        { id: 'ita.1', name: 'الدوري الإيطالي', short: 'الإيطالي', source: 'espn', badge: 'SER' },
+        { id: 'ger.1', name: 'الدوري الألماني', short: 'الألماني', source: 'espn', badge: 'BUN' },
+        { id: 'fra.1', name: 'الدوري الفرنسي', short: 'الفرنسي', source: 'espn', badge: 'L1' },
+        { id: 'egy.1', name: 'الدوري المصري الممتاز', short: 'المصري', source: 'tsdb', tsdbId: '4829', season: '2026-2027', badge: 'EGY' },
+      ];
+      const LEAGUE_MAP = Object.fromEntries(LEAGUES.map((l) => [l.id, l]));
+
+      // Curated Arabic team names for major Egyptian & European clubs
+      const TEAM_AR = {
+        // Egypt
+        'al ahly': 'الأهلي', 'ahly': 'الأهلي', 'el ahly': 'الأهلي',
+        'zamalek': 'الزمالك',
+        'pyramids': 'بيراميدز', 'pyramids fc': 'بيراميدز',
+        'smouha': 'سموحة',
+        'zed': 'زد', 'zed fc': 'زد',
+        'ceramica cleopatra': 'سيراميكا كليوباترا',
+        'al masry': 'المصري', 'el masry': 'المصري', 'masry': 'المصري',
+        'ismaily': 'الإسماعيلي',
+        'enppi': 'إنبي',
+        'al ittihad': 'الاتحاد السكندري', 'el ittihad': 'الاتحاد السكندري', 'ittihad alexandria': 'الاتحاد السكندري',
+        'pharco': 'فاركو',
+        'al-mokawloon al-arab': 'المقاولون العرب', 'el mokawloon': 'المقاولون العرب', 'arab contractors': 'المقاولون العرب',
+        'modern sport': 'مودرن سبورت', 'modern future': 'مودرن سبورت',
+        'el gouna': 'الجونة', 'gouna': 'الجونة',
+        'wadi degla': 'وادي دجلة',
+        'ghazl el mahalla': 'غزل المحلة', 'ghazl el-mahalla': 'غزل المحلة',
+        "tala'ea el gaish": 'طلائع الجيش', 'el gaish': 'طلائع الجيش',
+        'petrojet': 'بتروجت',
+        'national bank': 'البنك الأهلي', 'bank al ahly': 'البنك الأهلي', 'national bank of egypt': 'البنك الأهلي',
+        'haras el hodood': 'حرس الحدود', 'haras el-hodood': 'حرس الحدود',
+        'kahraba ismailia': 'كهرباء الإسماعيلية',
+        'asyut petroleum': 'بترول أسيوط',
+        // England
+        'arsenal': 'أرسنال', 'liverpool': 'ليفربول', 'manchester city': 'مانشستر سيتي',
+        'manchester united': 'مانشستر يونايتد', 'chelsea': 'تشيلسي', 'tottenham hotspur': 'توتنهام',
+        'newcastle united': 'نيوكاسل', 'aston villa': 'أستون فيلا', 'brighton & hove albion': 'برايتون',
+        'west ham united': 'وست هام', 'everton': 'إيفرتون', 'brentford': 'برينتفورد',
+        'fulham': 'فولهام', 'crystal palace': 'كريستال بالاس', 'wolverhampton wanderers': 'ولفرهامبتون',
+        'nottingham forest': 'نوتنجهام فورست', 'afc bournemouth': 'بورنموث', 'bournemouth': 'بورنموث',
+        'leeds united': 'ليدز', 'burnley': 'بيرنلي', 'sunderland': 'سندرلاند', 'coventry city': 'كوفنتري',
+        // Spain
+        'real madrid': 'ريال مدريد', 'barcelona': 'برشلونة', 'atlético madrid': 'أتلتيكو مدريد',
+        'atletico madrid': 'أتلتيكو مدريد', 'sevilla': 'إشبيلية', 'valencia': 'فالنسيا',
+        'villarreal': 'فياريال', 'real betis': 'ريال بيتيس', 'real sociedad': 'ريال سوسيداد',
+        'athletic club': 'أتلتيك بيلباو', 'girona': 'جيرونا', 'rayo vallecano': 'رايو فاييكانو',
+        'celta vigo': 'سيلتا فيجو', 'getafe': 'خيتافي', 'osasuna': 'أوساسونا', 'mallorca': 'مايوركا',
+        // Italy
+        'internazionale': 'إنتر ميلان', 'inter milan': 'إنتر ميلان', 'ac milan': 'ميلان',
+        'juventus': 'يوفنتوس', 'napoli': 'نابولي', 'as roma': 'روما', 'roma': 'روما',
+        'lazio': 'لاتسيو', 'atalanta': 'أتالانتا', 'fiorentina': 'فيورنتينا',
+        'bologna': 'بولونيا', 'torino': 'تورينو', 'cagliari': 'كالياري', 'genoa': 'جنوى',
+        'como': 'كومو', 'udinese': 'أودينيزي',
+        // Germany
+        'bayern munich': 'بايرن ميونخ', 'borussia dortmund': 'بروسيا دورتموند',
+        'bayer leverkusen': 'باير ليفركوزن', 'rb leipzig': 'لايبزيج', 'eintracht frankfurt': 'آينتراخت فرانكفورت',
+        'vfb stuttgart': 'شتوتجارت', 'vfl wolfsburg': 'فولفسبورج', 'mainz': 'ماينز',
+        'werder bremen': 'فيردر بريمن', 'sc freiburg': 'فرايبورج', 'borussia monchengladbach': 'مونشنجلادباخ',
+        // France
+        'paris saint-germain': 'باريس سان جيرمان', 'marseille': 'مارسيليا', 'as monaco': 'موناكو',
+        'monaco': 'موناكو', 'lyon': 'ليون', 'lille': 'ليل', 'nice': 'نيس', 'lens': 'لانس',
+        'rennes': 'رين', 'brest': 'بريست', 'strasbourg': 'ستراسبورج', 'nantes': 'نانت',
+        // UCL extras
+        'benfica': 'بنفيكا', 'fc porto': 'بورتو', 'sporting cp': 'سبورتنج لشبونة',
+        'ajax': 'أياكس', 'psv eindhoven': 'آيندهوفن', 'feyenoord': 'فينورد',
+        'celtic': 'سيلتك', 'rangers': 'رينجرز', 'club brugge': 'كلوب بروج',
+        'galatasaray': 'جالطة سراي', 'fenerbahce': 'فنربخشة', 'bodo/glimt': 'بودو جليمت',
+      };
+
+      const FAV_TEAM_PRESETS = [
+        { key: 'al ahly', label: 'الأهلي' },
+        { key: 'zamalek', label: 'الزمالك' },
+        { key: 'pyramids', label: 'بيراميدز' },
+        { key: 'real madrid', label: 'ريال مدريد' },
+        { key: 'barcelona', label: 'برشلونة' },
+        { key: 'liverpool', label: 'ليفربول' },
+        { key: 'manchester city', label: 'مان سيتي' },
+        { key: 'arsenal', label: 'أرسنال' },
+        { key: 'chelsea', label: 'تشيلسي' },
+        { key: 'paris saint-germain', label: 'باريس' },
+        { key: 'bayern munich', label: 'بايرن ميونخ' },
+        { key: 'internazionale', label: 'إنتر' },
+        { key: 'ac milan', label: 'ميلان' },
+        { key: 'juventus', label: 'يوفنتوس' },
+      ];
+
+      // ---------- State ----------
+      const STORAGE_KEY = 'koorati_state_v1';
+      const TSDB_CACHE_KEY = 'koorati_tsdb_cache_v1';
+      const DEFAULT_STATE = {
+        theme: 'auto', // auto | light | dark
+        arabicNames: true,
+        leadMinutes: 15,
+        alertGoals: true,
+        alertKickoff: true,
+        alertFT: true,
+        followed: {}, // matchId => { id, leagueId, home, away, homeEn, awayEn, dateISO, homeLogo, awayLogo, venue }
+        favTeams: ['al ahly', 'real madrid'],
+        firedAlerts: {}, // key => timestamp
+        lastScores: {}, // matchId => { h, a, state }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const p = JSON.parse(raw);
+          return {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+            ...p,
+            followed: p.followed || {},
+            favTeams: Array.isArray(p.favTeams) ? p.favTeams : DEFAULT_STATE.favTeams,
+            firedAlerts: p.firedAlerts || {},
+            lastScores: p.lastScores || {},
+          };
+        } catch {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      }
+      let state = loadState();
+      const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+
+      // Runtime UI state
+      let activeView = 'matches';
+      let activeScope = 'today'; // yesterday | today | tomorrow | upcoming
+      let activeLeagueFilter = 'all';
+      let activeStandingsLeague = 'eng.1';
+      let allMatchesCache = {}; // scope => Match[]
+      let standingsCache = {}; // leagueId => { season, rows, note }
+      let egyptActiveRound = null;
+      let activeModalMatch = null;
+      let toastTimer = null;
+
+      const $ = (id) => document.getElementById(id);
+      const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function teamDisplayName(enName) {
+        if (!enName) return '';
+        if (!state.arabicNames) return enName;
+        const low = enName.toLowerCase().trim();
+        return TEAM_AR[low] || enName;
+      }
+
+      function isFavTeamName(enName) {
+        if (!enName) return false;
+        const low = enName.toLowerCase().trim();
+        return state.favTeams.some((k) => low === k || low.includes(k));
+      }
+
+      function isMatchFavorite(m) {
+        return isFavTeamName(m.homeEn) || isFavTeamName(m.awayEn);
+      }
+
+      function ymdForOffset(offsetDays) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function formatLocalDate(iso) {
+        try {
+          return new Intl.DateTimeFormat('ar-EG', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(iso));
+        } catch {
+          return iso.slice(0, 10);
+        }
+      }
+
+      function formatLocalTime(iso) {
+        try {
+          return new Intl.DateTimeFormat('ar-EG', { hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date(iso));
+        } catch {
+          return iso.slice(11, 16);
+        }
+      }
+
+      function formatCountdown(iso) {
+        const diff = new Date(iso).getTime() - Date.now();
+        if (diff <= 0) return '';
+        const mins = Math.floor(diff / 60000);
+        if (mins < 60) return `بعد ${mins} د`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) {
+          const rm = mins % 60;
+          return rm > 0 ? `بعد ${hrs} س و ${rm} د` : `بعد ${hrs} س`;
+        }
+        const days = Math.floor(hrs / 24);
+        return days === 1 ? 'غدًا' : `بعد ${days} أيام`;
+      }
+
+      function teamLogoHtml(url, name, sizePx = 28) {
+        const initials = (name || '?').slice(0, 2);
+        const safeUrl = url ? escapeHtml(url) : '';
+        if (!safeUrl) {
+          return `<span class="inline-flex items-center justify-center rounded-full font-bold text-xs shrink-0" style="width:${sizePx}px;height:${sizePx}px;background:var(--k-card-2);color:var(--k-accent);">${escapeHtml(initials)}</span>`;
+        }
+        return `<img src="${safeUrl}" alt="" loading="lazy" class="shrink-0 object-contain" style="width:${sizePx}px;height:${sizePx}px;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" /><span style="display:none;width:${sizePx}px;height:${sizePx}px;background:var(--k-card-2);color:var(--k-accent);" class="items-center justify-center rounded-full font-bold text-xs shrink-0">${escapeHtml(initials)}</span>`;
+      }
+
+      // ---------- Data Fetching (ESPN + TSDB with gentle caching) ----------
+      function parseEspnEvents(data, league) {
+        const events = data?.events || [];
+        return events.map((ev) => {
+          const comp = ev.competitions?.[0] || {};
+          const competitors = comp.competitors || [];
+          const home = competitors.find((c) => c.homeAway === 'home') || competitors[0] || {};
+          const away = competitors.find((c) => c.homeAway === 'away') || competitors[1] || {};
+          const stType = ev.status?.type || {};
+          const stState = stType.state || 'pre'; // pre | in | post
+          const clock = ev.status?.displayClock || '';
+          let statusLabel = 'مجدولة';
+          if (stState === 'in') {
+            statusLabel = stType.name === 'STATUS_HALFTIME' ? 'استراحة' : `مباشر ${clock}`;
+          } else if (stState === 'post') {
+            statusLabel = stType.name === 'STATUS_POSTPONED' ? 'مؤجلة' : 'انتهت';
+          }
+          const round = comp.notes?.[0]?.headline || ev.season?.slug || '';
+          return {
+            id: `espn_${league.id}_${ev.id}`,
+            leagueId: league.id,
+            leagueName: league.name,
+            homeEn: home.team?.displayName || 'Home',
+            awayEn: away.team?.displayName || 'Away',
+            homeLogo: home.team?.logo || home.team?.logos?.[0]?.href || '',
+            awayLogo: away.team?.logo || away.team?.logos?.[0]?.href || '',
+            homeScore: stState === 'pre' ? null : (home.score ?? null),
+            awayScore: stState === 'pre' ? null : (away.score ?? null),
+            dateISO: ev.date,
+            state: stState,
+            statusLabel,
+            venue: comp.venue?.fullName || '',
+            round,
+          };
+        });
+      }
+
+      async function fetchEspnLeague(league, scope) {
+        let url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${league.id}/scoreboard`;
+        if (scope === 'yesterday') url += `?dates=${ymdForOffset(-1)}`;
+        if (scope === 'today') url += `?dates=${ymdForOffset(0)}`;
+        if (scope === 'tomorrow') url += `?dates=${ymdForOffset(1)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        return parseEspnEvents(json, league);
+      }
+
+      function readTsdbCache() {
+        try { return JSON.parse(localStorage.getItem(TSDB_CACHE_KEY) || '{}'); } catch { return {}; }
+      }
+      function writeTsdbCache(obj) {
+        try { localStorage.setItem(TSDB_CACHE_KEY, JSON.stringify(obj)); } catch {}
+      }
+
+      function parseTsdbEvents(events, league) {
+        return (events || []).map((ev) => {
+          const tsRaw = ev.strTimestamp || `${ev.dateEvent}T${ev.strTime || '18:00:00'}`;
+          const iso = tsRaw.endsWith('Z') ? tsRaw : `${tsRaw}Z`;
+          const stRaw = String(ev.strStatus || '').toUpperCase();
+          let state = 'pre';
+          let statusLabel = 'مجدولة';
+          if (['FT', 'AET', 'PEN', 'MATCH FINISHED'].includes(stRaw)) {
+            state = 'post'; statusLabel = 'انتهت';
+          } else if (['PST', 'POST', 'CANC', 'SUSP'].includes(stRaw)) {
+            state = 'post'; statusLabel = 'مؤجلة';
+          } else if (['1H', '2H', 'HT', 'ET', 'P', 'LIVE'].includes(stRaw) || /^\d+'?$/.test(stRaw)) {
+            state = 'in'; statusLabel = stRaw === 'HT' ? 'استراحة' : `مباشر ${stRaw}`;
+          }
+          const hS = ev.intHomeScore !== null && ev.intHomeScore !== undefined && ev.intHomeScore !== '' ? Number(ev.intHomeScore) : null;
+          const aS = ev.intAwayScore !== null && ev.intAwayScore !== undefined && ev.intAwayScore !== '' ? Number(ev.intAwayScore) : null;
+          if (state === 'pre' && hS !== null && aS !== null) {
+            state = 'post'; statusLabel = 'انتهت';
+          }
+          return {
+            id: `tsdb_egy_${ev.idEvent}`,
+            leagueId: league.id,
+            leagueName: league.name,
+            homeEn: ev.strHomeTeam || 'Home',
+            awayEn: ev.strAwayTeam || 'Away',
+            homeLogo: ev.strHomeTeamBadge || '',
+            awayLogo: ev.strAwayTeamBadge || '',
+            homeScore: hS,
+            awayScore: aS,
+            dateISO: iso,
+            state,
+            statusLabel,
+            venue: ev.strVenue || '',
+            round: ev.intRound ? `الجولة ${ev.intRound}` : '',
+          };
+        });
+      }
+
+      async function fetchEgyptMatches(forceRefresh = false, specificRound = null) {
+        const league = LEAGUE_MAP['egy.1'];
+        const cache = readTsdbCache();
+        const TTL = 10 * 60 * 1000; // 10 min cache avoids TSDB 429 rate limits
+
+        try {
+          let roundNum = specificRound || cache.activeRound || egyptActiveRound;
+          if (!roundNum || (forceRefresh && !specificRound && Date.now() - (cache.roundTs || 0) > TTL)) {
+            const r1 = await fetch(`https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=${league.tsdbId}`);
+            if (r1.ok) {
+              const j1 = await r1.json();
+              const nextEv = j1?.events?.[0];
+              if (nextEv?.intRound) {
+                roundNum = Number(nextEv.intRound);
+                cache.activeRound = roundNum;
+                cache.roundTs = Date.now();
+                writeTsdbCache(cache);
+              }
+            }
+            await new Promise((res) => setTimeout(res, 350));
+          }
+          if (!roundNum) roundNum = 14;
+          egyptActiveRound = roundNum;
+
+          const rKey = `round_${roundNum}`;
+          if (!forceRefresh && cache[rKey] && Date.now() - (cache[`${rKey}_ts`] || 0) < TTL) {
+            return cache[rKey];
+          }
+          const r2 = await fetch(`https://www.thesportsdb.com/api/v1/json/123/eventsround.php?id=${league.tsdbId}&r=${roundNum}&s=${league.season}`);
+          if (!r2.ok) {
+            if (cache[rKey]) return cache[rKey];
+            throw new Error(`TSDB HTTP ${r2.status}`);
+          }
+          const j2 = await r2.json();
+          const parsed = parseTsdbEvents(j2?.events || [], league);
+          cache[rKey] = parsed;
+          cache[`${rKey}_ts`] = Date.now();
+          writeTsdbCache(cache);
+          return parsed;
+        } catch {
+          const fallback = cache[`round_${egyptActiveRound || cache.activeRound || 14}`] || [];
+          return fallback;
+        }
+      }
+
+      async function loadMatches(scope, forceRefresh = false) {
+        const icon = $('refreshIcon');
+        icon.classList.add('animate-spin');
+        $('matchesCountLabel').textContent = 'جاري جلب الماتشات المباشرة...';
+
+        try {
+          const espnLeagues = LEAGUES.filter((l) => l.source === 'espn');
+          const results = await Promise.allSettled(espnLeagues.map((l) => fetchEspnLeague(l, scope)));
+          let combined = [];
+          results.forEach((r) => {
+            if (r.status === 'fulfilled') combined.push(...r.value);
+          });
+
+          // Egyptian League (filtered by date for yesterday/today/tomorrow, or full round for upcoming)
+          const egyptAll = await fetchEgyptMatches(forceRefresh);
+          if (scope === 'upcoming') {
+            combined.push(...egyptAll);
+          } else {
+            const targetYmd = scope === 'yesterday' ? ymdForOffset(-1) : scope === 'today' ? ymdForOffset(0) : ymdForOffset(1);
+            const filteredEg = egyptAll.filter((m) => {
+              const d = new Date(m.dateISO);
+              const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+              return ymd === targetYmd;
+            });
+            combined.push(...filteredEg);
+          }
+
+          combined.sort((a, b) => new Date(a.dateISO).getTime() - new Date(b.dateISO).getTime());
+          allMatchesCache[scope] = combined;
+
+          // Update followed match snapshots & evaluate notifications
+          checkAndFireNotifications(combined);
+
+          const nowStr = new Intl.DateTimeFormat('ar-EG', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+          $('lastUpdatedLabel').textContent = `آخر تحديث: ${nowStr}`;
+        } catch {
+          showToast('تأكد من اتصال الإنترنت');
+        } finally {
+          icon.classList.remove('animate-spin');
+          renderMatches();
+          renderAlertsBadge();
+        }
+      }
+
+      async function loadStandings(leagueId, force = false) {
+        const container = $('standingsContainer');
+        if (!force && standingsCache[leagueId]) {
+          renderStandings(leagueId);
+          return;
+        }
+        container.innerHTML = `<div class="k-card rounded-2xl p-6 text-center text-xs" style="color: var(--k-muted);">جاري تحميل جدول الترتيب...</div>`;
+        const league = LEAGUE_MAP[leagueId];
+
+        try {
+          if (league.source === 'espn') {
+            const res = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${league.id}/standings`);
+            if (!res.ok) throw new Error();
+            const json = await res.json();
+            const child = json?.children?.[0] || {};
+            const entries = child?.standings?.entries || [];
+            const rows = entries.map((e, i) => {
+              const stats = Object.fromEntries((e.stats || []).map((s) => [s.name, s.displayValue ?? s.value ?? '']));
+              return {
+                rank: Number(stats.rank) || (i + 1),
+                teamEn: e.team?.displayName || '',
+                logo: e.team?.logos?.[0]?.href || '',
+                gp: stats.gamesPlayed || '0',
+                w: stats.wins || '0',
+                d: stats.ties || '0',
+                l: stats.losses || '0',
+                gd: stats.pointDifferential || '0',
+                pts: stats.points || '0',
+              };
+            }).sort((a, b) => a.rank - b.rank);
+            standingsCache[leagueId] = { season: child?.name || '', rows, note: '' };
+          } else {
+            const cache = readTsdbCache();
+            if (!force && cache.table && Date.now() - (cache.tableTs || 0) < 15 * 60 * 1000) {
+              standingsCache[leagueId] = cache.table;
+            } else {
+              const res = await fetch(`https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=${league.tsdbId}&s=${league.season}`);
+              if (!res.ok) {
+                if (cache.table) {
+                  standingsCache[leagueId] = cache.table;
+                } else {
+                  throw new Error();
+                }
+              } else {
+                const json = await res.json();
+                const rows = (json?.table || []).map((t, i) => ({
+                  rank: Number(t.intRank) || (i + 1),
+                  teamEn: t.strTeam || '',
+                  logo: t.strBadge || '',
+                  gp: t.intPlayed || '0',
+                  w: t.intWin || '0',
+                  d: t.intDraw || '0',
+                  l: t.intLoss || '0',
+                  gd: t.intGoalDifference || '0',
+                  pts: t.intPoints || '0',
+                }));
+                const obj = {
+                  season: `الدوري المصري ${league.season}`,
+                  rows,
+                  note: 'المصدر المجاني يعرض أعلى 5 مراكز فقط من الدوري المصري.',
+                };
+                standingsCache[leagueId] = obj;
+                cache.table = obj;
+                cache.tableTs = Date.now();
+                writeTsdbCache(cache);
+              }
+            }
+          }
+          renderStandings(leagueId);
+        } catch {
+          container.innerHTML = `<div class="k-card rounded-2xl p-6 text-center text-xs space-y-2" style="color: var(--k-muted);"><div>تعذر تحميل الترتيب الآن — جرب بعد ثواني.</div><button onclick="window.__retryStandings()" class="k-soft px-3 py-1.5 rounded-xl font-bold">إعادة المحاولة</button></div>`;
+        }
+      }
+      window.__retryStandings = () => loadStandings(activeStandingsLeague, true);
+
+      // ---------- Notifications Engine ----------
+      async function sendNotification(title, body, tag) {
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            if ('serviceWorker' in navigator) {
+              const reg = await navigator.serviceWorker.ready;
+              if (reg && reg.showNotification) {
+                await reg.showNotification(title, {
+                  body,
+                  icon: './icon-192.png',
+                  badge: './icon-192.png',
+                  tag: tag || `koorati_${Date.now()}`,
+                  dir: 'rtl',
+                  lang: 'ar',
+                  vibrate: [100, 50, 100],
+                });
+                return;
+              }
+            }
+            new Notification(title, { body, icon: './icon-192.png', tag });
+            return;
+          }
+        } catch {}
+        showToast(`${title}: ${body}`);
+      }
+
+      function markAlertFired(key) {
+        state.firedAlerts[key] = Date.now();
+        // Prune old entries (> 7 days)
+        const cutoff = Date.now() - 7 * 24 * 3600 * 1000;
+        for (const k of Object.keys(state.firedAlerts)) {
+          if (state.firedAlerts[k] < cutoff) delete state.firedAlerts[k];
+        }
+        saveState();
+      }
+
+      function checkAndFireNotifications(matches) {
+        if (!matches?.length) return;
+        const leadMs = state.leadMinutes * 60 * 1000;
+        const now = Date.now();
+
+        matches.forEach((m) => {
+          const isFollowed = Boolean(state.followed[m.id]);
+          const isFav = isMatchFavorite(m);
+          const homeAr = teamDisplayName(m.homeEn);
+          const awayAr = teamDisplayName(m.awayEn);
+
+          if (isFollowed) {
+            // keep latest metadata updated
+            state.followed[m.id] = {
+              ...state.followed[m.id],
+              homeScore: m.homeScore,
+              awayScore: m.awayScore,
+              state: m.state,
+              statusLabel: m.statusLabel,
+              dateISO: m.dateISO,
+            };
+          }
+
+          const shouldNotify = isFollowed || isFav;
+          if (!shouldNotify) return;
+
+          const startMs = new Date(m.dateISO).getTime();
+          const diff = startMs - now;
+
+          // Pre-match reminder
+          if (m.state === 'pre' && diff > 0 && diff <= leadMs) {
+            const key = `pre_${m.id}_${state.leadMinutes}`;
+            if (!state.firedAlerts[key]) {
+              sendNotification(
+                `قريبًا: ${homeAr} × ${awayAr}`,
+                `${m.leagueName} • يبدأ الساعة ${formatLocalTime(m.dateISO)}`,
+                key
+              );
+              markAlertFired(key);
+            }
+          }
+
+          const prev = state.lastScores[m.id];
+          if (prev) {
+            // Kickoff
+            if (state.alertKickoff && prev.state === 'pre' && m.state === 'in') {
+              const key = `ko_${m.id}`;
+              if (!state.firedAlerts[key]) {
+                sendNotification(`انطلاق المباراة`, `${homeAr} × ${awayAr} (${m.leagueName})`, key);
+                markAlertFired(key);
+              }
+            }
+            // Goal scored
+            if (state.alertGoals && m.state === 'in' && m.homeScore !== null && m.awayScore !== null) {
+              if (prev.h !== null && prev.a !== null && (Number(m.homeScore) !== Number(prev.h) || Number(m.awayScore) !== Number(prev.a))) {
+                const key = `goal_${m.id}_${m.homeScore}_${m.awayScore}`;
+                if (!state.firedAlerts[key]) {
+                  sendNotification(`هدف! ${m.homeScore} - ${m.awayScore}`, `${homeAr} × ${awayAr} (${m.statusLabel})`, key);
+                  markAlertFired(key);
+                }
+              }
+            }
+            // Full time
+            if (state.alertFT && prev.state !== 'post' && m.state === 'post' && m.statusLabel === 'انتهت') {
+              const key = `ft_${m.id}`;
+              if (!state.firedAlerts[key]) {
+                sendNotification(`نهاية المباراة: ${m.homeScore ?? '-'} - ${m.awayScore ?? '-'}`, `${homeAr} × ${awayAr}`, key);
+                markAlertFired(key);
+              }
+            }
+          }
+          state.lastScores[m.id] = { h: m.homeScore, a: m.awayScore, state: m.state };
+        });
+        saveState();
+      }
+
+      async function requestNotifPermission() {
+        if (!('Notification' in window)) {
+          showToast('المتصفح لا يدعم الإشعارات المباشرة — استخدم زر التقويم');
+          return false;
+        }
+        if (Notification.permission === 'granted') return true;
+        const perm = await Notification.requestPermission();
+        renderAlerts();
+        if (perm === 'granted') {
+          showToast('تم تفعيل الإشعارات بنجاح');
+          return true;
+        }
+        showToast('تم رفض إذن الإشعارات — يمكنك تفعيله من إعدادات المتصفح');
+        return false;
+      }
+
+      async function toggleFollowMatch(m) {
+        if (state.followed[m.id]) {
+          delete state.followed[m.id];
+          saveState();
+          showToast('تم إلغاء التنبيه للمباراة');
+        } else {
+          await requestNotifPermission();
+          state.followed[m.id] = {
+            id: m.id,
+            leagueId: m.leagueId,
+            leagueName: m.leagueName,
+            homeEn: m.homeEn,
+            awayEn: m.awayEn,
+            homeLogo: m.homeLogo,
+            awayLogo: m.awayLogo,
+            dateISO: m.dateISO,
+            venue: m.venue,
+            homeScore: m.homeScore,
+            awayScore: m.awayScore,
+            state: m.state,
+            statusLabel: m.statusLabel,
+          };
+          saveState();
+          showToast(`تم تفعيل تنبيه ${teamDisplayName(m.homeEn)} × ${teamDisplayName(m.awayEn)}`);
+        }
+        renderMatches();
+        renderAlerts();
+        renderAlertsBadge();
+        if (activeModalMatch && activeModalMatch.id === m.id) updateModalFollowBtn();
+      }
+
+      function downloadIcs(m) {
+        const start = new Date(m.dateISO);
+        const end = new Date(start.getTime() + 115 * 60 * 1000);
+        const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const title = `${teamDisplayName(m.homeEn)} × ${teamDisplayName(m.awayEn)}`;
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Koorati//Match Alert//AR',
+          'BEGIN:VEVENT',
+          `UID:${m.id}@koorati`,
+          `DTSTAMP:${fmt(new Date())}`,
+          `DTSTART:${fmt(start)}`,
+          `DTEND:${fmt(end)}`,
+          `SUMMARY:${title}`,
+          `DESCRIPTION:${m.leagueName} — كورتي`,
+          m.venue ? `LOCATION:${m.venue}` : '',
+          'BEGIN:VALARM',
+          'TRIGGER:-PT30M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:باقي 30 دقيقة على ${title}`,
+          'END:VALARM',
+          'BEGIN:VALARM',
+          'TRIGGER:-PT10M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:باقي 10 دقائق على ${title}`,
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR',
+        ].filter(Boolean).join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `match-${m.id}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل تذكير التقويم — افتحه لإضافته');
+      }
+
+      // ---------- Render Functions ----------
+      function applyTheme() {
+        $('appRoot').setAttribute('data-theme', state.theme);
+        document.querySelectorAll('.theme-opt').forEach((b) => {
+          const active = b.dataset.settheme === state.theme;
+          b.style.background = active ? 'var(--k-accent)' : 'var(--k-card-2)';
+          b.style.color = active ? 'var(--k-accent-fg)' : 'var(--k-fg)';
+        });
+        $('toggleArabicNamesBtn').textContent = state.arabicNames ? 'عربي + أصلي' : 'الأسماء الأصلية';
+        $('chkAlertGoals').checked = state.alertGoals;
+        $('chkAlertKickoff').checked = state.alertKickoff;
+        $('chkAlertFT').checked = state.alertFT;
+        $('leadTimeSelect').value = String(state.leadMinutes);
+        try {
+          $('tzDisplay').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'تلقائي';
+        } catch {
+          $('tzDisplay').textContent = 'تلقائي';
+        }
+      }
+
+      function renderLeaguePills() {
+        const items = [{ id: 'all', short: 'الكل' }, ...LEAGUES];
+        $('leaguePills').innerHTML = items.map((l) => {
+          const active = activeLeagueFilter === l.id;
+          return `<button data-lf="${l.id}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap" style="background:${active ? 'var(--k-accent)' : 'var(--k-card)'};color:${active ? 'var(--k-accent-fg)' : 'var(--k-fg)'};border:1px solid ${active ? 'var(--k-accent)' : 'var(--k-border)'};">${escapeHtml(l.short)}</button>`;
+        }).join('');
+        $('leaguePills').querySelectorAll('[data-lf]').forEach((b) => {
+          b.addEventListener('click', () => {
+            activeLeagueFilter = b.dataset.lf;
+            renderLeaguePills();
+            renderMatches();
+          });
+        });
+
+        $('standingsLeaguePills').innerHTML = LEAGUES.map((l) => {
+          const active = activeStandingsLeague === l.id;
+          return `<button data-slf="${l.id}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap" style="background:${active ? 'var(--k-accent)' : 'var(--k-card)'};color:${active ? 'var(--k-accent-fg)' : 'var(--k-fg)'};border:1px solid ${active ? 'var(--k-accent)' : 'var(--k-border)'};">${escapeHtml(l.short)}</button>`;
+        }).join('');
+        $('standingsLeaguePills').querySelectorAll('[data-slf]').forEach((b) => {
+          b.addEventListener('click', () => {
+            activeStandingsLeague = b.dataset.slf;
+            renderLeaguePills();
+            loadStandings(activeStandingsLeague);
+          });
+        });
+      }
+
+      function renderMatchCard(m) {
+        const followed = Boolean(state.followed[m.id]);
+        const fav = isMatchFavorite(m);
+        const homeName = teamDisplayName(m.homeEn);
+        const awayName = teamDisplayName(m.awayEn);
+        const isLive = m.state === 'in';
+        const isPost = m.state === 'post';
+
+        let centerHtml = '';
+        if (isLive) {
+          centerHtml = `
+            <div class="flex flex-col items-center gap-0.5">
+              <div class="text-lg font-bold tabular-nums" style="color: var(--k-live);">${m.homeScore ?? 0} - ${m.awayScore ?? 0}</div>
+              <div class="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full" style="background: var(--k-live-soft); color: var(--k-live);">
+                <span class="live-dot"></span>
+                <span>${escapeHtml(m.statusLabel)}</span>
+              </div>
+            </div>`;
+        } else if (isPost) {
+          centerHtml = `
+            <div class="flex flex-col items-center gap-0.5">
+              <div class="text-lg font-bold tabular-nums">${m.homeScore ?? '-'} - ${m.awayScore ?? '-'}</div>
+              <span class="text-xs" style="color: var(--k-muted);">${escapeHtml(m.statusLabel)}</span>
+            </div>`;
+        } else {
+          const cd = formatCountdown(m.dateISO);
+          centerHtml = `
+            <div class="flex flex-col items-center gap-0.5">
+              <div class="text-sm font-bold tabular-nums" style="color: var(--k-accent);">${formatLocalTime(m.dateISO)}</div>
+              <span class="text-xs" style="color: var(--k-muted);">${activeScope === 'upcoming' ? formatLocalDate(m.dateISO) : (cd || 'مجدولة')}</span>
+            </div>`;
+        }
+
+        const bellColor = followed ? 'var(--k-gold)' : 'var(--k-muted)';
+        const bellFill = followed ? 'var(--k-gold)' : 'none';
+        return `
+          <div class="k-card rounded-2xl p-3 flex items-center gap-2 transition cursor-pointer ${fav ? 'match-fav' : ''}" data-mid="${escapeHtml(m.id)}">
+            <div class="flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <div class="flex items-center justify-end gap-2 min-w-0 text-left">
+                <span class="text-xs sm:text-sm font-bold truncate">${escapeHtml(homeName)}</span>
+                ${teamLogoHtml(m.homeLogo, homeName, 26)}
+              </div>
+              <div class="px-1.5 min-w-[78px] text-center">${centerHtml}</div>
+              <div class="flex items-center justify-start gap-2 min-w-0 text-right">
+                ${teamLogoHtml(m.awayLogo, awayName, 26)}
+                <span class="text-xs sm:text-sm font-bold truncate">${escapeHtml(awayName)}</span>
+              </div>
+            </div>
+            <button data-bell="${escapeHtml(m.id)}" class="k-btn w-9 h-9 rounded-xl shrink-0 flex items-center justify-center" style="background:${followed ? 'var(--k-gold-soft)' : 'var(--k-card-2)'};" title="${followed ? 'إلغاء التنبيه' : 'تفعيل تنبيه المباراة'}">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${bellFill}" stroke="${bellColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 01-3.46 0"></path>
+              </svg>
+            </button>
+          </div>`;
+      }
+
+      function renderMatches() {
+        document.querySelectorAll('.scope-btn').forEach((b) => {
+          const active = b.dataset.scope === activeScope;
+          b.style.background = active ? 'var(--k-card)' : 'transparent';
+          b.style.color = active ? 'var(--k-accent)' : 'var(--k-muted)';
+          b.style.boxShadow = active ? 'var(--k-shadow)' : 'none';
+        });
+
+        const raw = allMatchesCache[activeScope] || [];
+        const filtered = activeLeagueFilter === 'all' ? raw : raw.filter((m) => m.leagueId === activeLeagueFilter);
+        const list = $('matchesList');
+        const liveCount = filtered.filter((m) => m.state === 'in').length;
+
+        if (filtered.length === 0) {
+          $('matchesCountLabel').textContent = '0 مباراة';
+          const isEgyptUpcoming = activeLeagueFilter === 'egy.1' && activeScope === 'upcoming';
+          list.innerHTML = `
+            <div class="k-card rounded-3xl p-6 text-center space-y-3">
+              <div class="text-sm font-bold">مفيش ماتشات في الاختيار ده</div>
+              <div class="text-xs" style="color: var(--k-muted);">جرب تشوف الجولة القادمة عشان تتابع كل الماتشات اللي جاية</div>
+              ${activeScope !== 'upcoming' ? `<button id="jumpUpcomingBtn" class="k-primary k-btn px-4 py-2 rounded-xl text-xs font-bold">عرض الماتشات القادمة</button>` : ''}
+              ${isEgyptUpcoming ? `<button id="retryEgyptBtn" class="k-soft k-btn px-4 py-2 rounded-xl text-xs font-bold">إعادة تحميل الدوري المصري</button>` : ''}
+            </div>`;
+          const jump = document.getElementById('jumpUpcomingBtn');
+          if (jump) jump.addEventListener('click', () => switchScope('upcoming'));
+          const retryEg = document.getElementById('retryEgyptBtn');
+          if (retryEg) retryEg.addEventListener('click', () => loadMatches('upcoming', true));
+          return;
+        }
+
+        $('matchesCountLabel').textContent = liveCount > 0 ? `${filtered.length} مباراة • ${liveCount} مباشر الآن` : `${filtered.length} مباراة`;
+
+        // Group by league in LEAGUES order
+        const grouped = new Map();
+        LEAGUES.forEach((l) => grouped.set(l.id, []));
+        filtered.forEach((m) => {
+          if (!grouped.has(m.leagueId)) grouped.set(m.leagueId, []);
+          grouped.get(m.leagueId).push(m);
+        });
+
+        let html = '';
+        for (const l of LEAGUES) {
+          const items = grouped.get(l.id) || [];
+          if (!items.length) continue;
+          const egNav = l.id === 'egy.1' && activeScope === 'upcoming' && egyptActiveRound
+            ? `<div class="flex items-center gap-1">
+                 <button data-egr="prev" class="k-soft px-2 py-0.5 rounded-lg text-xs font-bold">‹</button>
+                 <span class="text-xs font-medium px-1" style="color:var(--k-muted);">جولة ${egyptActiveRound}</span>
+                 <button data-egr="next" class="k-soft px-2 py-0.5 rounded-lg text-xs font-bold">›</button>
+               </div>`
+            : '';
+          html += `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-lg" style="background: var(--k-accent-soft); color: var(--k-accent);">${l.badge}</span>
+                  <h3 class="text-xs font-bold">${escapeHtml(l.name)}</h3>
+                </div>
+                ${egNav}
+              </div>
+              <div class="space-y-2">${items.map(renderMatchCard).join('')}</div>
+            </div>`;
+        }
+        list.innerHTML = html;
+
+        // Wire match cards & bell buttons
+        const byId = Object.fromEntries(filtered.map((m) => [m.id, m]));
+        list.querySelectorAll('[data-bell]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const m = byId[btn.dataset.bell];
+            if (m) toggleFollowMatch(m);
+          });
+        });
+        list.querySelectorAll('[data-mid]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const m = byId[card.dataset.mid];
+            if (m) openMatchModal(m);
+          });
+        });
+        list.querySelectorAll('[data-egr]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const delta = btn.dataset.egr === 'next' ? 1 : -1;
+            const target = Math.max(1, (egyptActiveRound || 14) + delta);
+            btn.disabled = true;
+            const eg = await fetchEgyptMatches(false, target);
+            const other = (allMatchesCache.upcoming || []).filter((x) => x.leagueId !== 'egy.1');
+            allMatchesCache.upcoming = [...other, ...eg].sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+            renderMatches();
+          });
+        });
+      }
+
+      function renderStandings(leagueId) {
+        const data = standingsCache[leagueId];
+        const container = $('standingsContainer');
+        if (!data || !data.rows?.length) {
+          container.innerHTML = `<div class="k-card rounded-2xl p-6 text-center text-xs" style="color: var(--k-muted);">لا يوجد جدول ترتيب متاح حاليًا.</div>`;
+          return;
+        }
+        $('standingsSeasonLabel').textContent = data.season || '';
+        const rowsHtml = data.rows.map((r) => {
+          const fav = isFavTeamName(r.teamEn);
+          const name = teamDisplayName(r.teamEn);
+          const topZone = r.rank <= 4 ? 'var(--k-accent)' : 'var(--k-muted)';
+          return `
+            <tr style="border-top: 1px solid var(--k-border); background:${fav ? 'var(--k-gold-soft)' : 'transparent'};">
+              <td class="py-2.5 pr-2.5 pl-1 font-bold text-xs tabular-nums" style="color:${topZone};">${r.rank}</td>
+              <td class="py-2.5 px-1">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${teamLogoHtml(r.logo, name, 20)}
+                  <span class="text-xs font-bold truncate max-w-[130px]">${escapeHtml(name)}</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-1.5 text-center text-xs tabular-nums" style="color:var(--k-muted);">${r.gp}</td>
+              <td class="py-2.5 px-1.5 text-center text-xs tabular-nums" style="color:var(--k-muted);">${r.w}</td>
+              <td class="py-2.5 px-1.5 text-center text-xs tabular-nums" style="color:var(--k-muted);">${r.d}</td>
+              <td class="py-2.5 px-1.5 text-center text-xs tabular-nums" style="color:var(--k-muted);">${r.l}</td>
+              <td class="py-2.5 px-1.5 text-center text-xs tabular-nums" dir="ltr" style="color:var(--k-muted);">${r.gd}</td>
+              <td class="py-2.5 pl-2.5 pr-1 text-center text-xs font-bold tabular-nums" style="color:var(--k-fg);">${r.pts}</td>
+            </tr>`;
+        }).join('');
+
+        container.innerHTML = `
+          ${data.note ? `<div class="text-xs rounded-2xl px-3.5 py-2 mb-2.5" style="background: var(--k-gold-soft); color: var(--k-fg);">${escapeHtml(data.note)}</div>` : ''}
+          <div class="k-card rounded-3xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="text-xs" style="background: var(--k-card-2); color: var(--k-muted);">
+                    <th class="py-2.5 pr-2.5 pl-1 font-bold">#</th>
+                    <th class="py-2.5 px-1 font-bold">الفريق</th>
+                    <th class="py-2.5 px-1.5 text-center font-bold">ل</th>
+                    <th class="py-2.5 px-1.5 text-center font-bold">ف</th>
+                    <th class="py-2.5 px-1.5 text-center font-bold">ت</th>
+                    <th class="py-2.5 px-1.5 text-center font-bold">خ</th>
+                    <th class="py-2.5 px-1.5 text-center font-bold">فرق</th>
+                    <th class="py-2.5 pl-2.5 pr-1 text-center font-bold">ن</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      function renderAlertsBadge() {
+        const count = Object.keys(state.followed).length;
+        $('alertsBadgeDot').classList.toggle('hidden', count === 0);
+      }
+
+      function renderAlerts() {
+        const supported = 'Notification' in window;
+        const perm = supported ? Notification.permission : 'unsupported';
+        if (perm === 'granted') {
+          $('notifStatusText').textContent = 'الإشعارات مفعّلة على جهازك ✓';
+          $('enableNotifBtn').textContent = 'مفعّلة';
+          $('enableNotifBtn').style.opacity = '0.7';
+        } else if (perm === 'denied') {
+          $('notifStatusText').textContent = 'الإشعارات محظورة — افتح إعدادات الموقع في Chrome لتفعيلها';
+          $('enableNotifBtn').textContent = 'محظورة';
+        } else if (perm === 'unsupported') {
+          $('notifStatusText').textContent = 'الإشعارات غير مدعومة هنا — استخدم إضافة للتقويم';
+          $('enableNotifBtn').textContent = 'غير متاح';
+        } else {
+          $('notifStatusText').textContent = 'اضغط "تفعيل" للسماح بإشعارات الماتشات والأهداف';
+          $('enableNotifBtn').textContent = 'تفعيل';
+          $('enableNotifBtn').style.opacity = '1';
+        }
+
+        const followed = Object.values(state.followed).sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+        $('followedCount').textContent = `${followed.length}`;
+        const list = $('followedList');
+        if (followed.length === 0) {
+          list.innerHTML = `<div class="k-card rounded-2xl p-5 text-center text-xs" style="color: var(--k-muted);">لسه ما فعلتش تنبيه لأي ماتش. اضغط على أيقونة الجرس 🔔 جنب أي مباراة.</div>`;
+        } else {
+          list.innerHTML = followed.map((m) => `
+            <div class="k-card rounded-2xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate">${escapeHtml(teamDisplayName(m.homeEn))} × ${escapeHtml(teamDisplayName(m.awayEn))}</div>
+                <div class="text-xs mt-0.5" style="color: var(--k-muted);">${escapeHtml(m.leagueName)} • ${formatLocalDate(m.dateISO)} • ${formatLocalTime(m.dateISO)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button data-ics="${escapeHtml(m.id)}" class="k-soft px-2.5 py-1.5 rounded-xl text-xs font-bold">تقويم</button>
+                <button data-unfollow="${escapeHtml(m.id)}" class="k-soft px-2.5 py-1.5 rounded-xl text-xs font-bold" style="color:var(--k-live);">حذف</button>
+              </div>
+            </div>`).join('');
+          list.querySelectorAll('[data-ics]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const m = state.followed[b.dataset.ics];
+              if (m) downloadIcs(m);
+            });
+          });
+          list.querySelectorAll('[data-unfollow]').forEach((b) => {
+            b.addEventListener('click', () => {
+              delete state.followed[b.dataset.unfollow];
+              saveState();
+              renderAlerts();
+              renderAlertsBadge();
+              renderMatches();
+              showToast('تم حذف التنبيه');
+            });
+          });
+        }
+
+        // Favorite Teams Picker
+        $('favTeamsGrid').innerHTML = FAV_TEAM_PRESETS.map((t) => {
+          const active = state.favTeams.includes(t.key);
+          return `<button data-favteam="${t.key}" class="px-3 py-1.5 rounded-full text-xs font-bold transition" style="background:${active ? 'var(--k-gold)' : 'var(--k-card-2)'};color:${active ? '#14110A' : 'var(--k-fg)'};">${escapeHtml(t.label)}</button>`;
+        }).join('');
+        $('favTeamsGrid').querySelectorAll('[data-favteam]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const k = b.dataset.favteam;
+            if (state.favTeams.includes(k)) {
+              state.favTeams = state.favTeams.filter((x) => x !== k);
+            } else {
+              state.favTeams = [...state.favTeams, k];
+            }
+            saveState();
+            renderAlerts();
+            renderMatches();
+          });
+        });
+      }
+
+      // ---------- Match Modal ----------
+      function openMatchModal(m) {
+        activeModalMatch = m;
+        $('modalLeagueName').textContent = m.leagueName;
+        $('modalHomeLogo').innerHTML = teamLogoHtml(m.homeLogo, teamDisplayName(m.homeEn), 52);
+        $('modalAwayLogo').innerHTML = teamLogoHtml(m.awayLogo, teamDisplayName(m.awayEn), 52);
+        $('modalHomeName').textContent = teamDisplayName(m.homeEn);
+        $('modalAwayName').textContent = teamDisplayName(m.awayEn);
+        $('modalScore').textContent = m.state === 'pre' ? 'VS' : `${m.homeScore ?? 0} - ${m.awayScore ?? 0}`;
+        $('modalStatus').textContent = m.state === 'pre' ? formatCountdown(m.dateISO) || 'مجدولة' : m.statusLabel;
+        const metaLines = [
+          `${formatLocalDate(m.dateISO)} • الساعة ${formatLocalTime(m.dateISO)}`,
+          m.round ? m.round : '',
+          m.venue ? `الملعب: ${m.venue}` : '',
+        ].filter(Boolean);
+        $('modalMeta').innerHTML = metaLines.map((l) => `<div>${escapeHtml(l)}</div>`).join('');
+        updateModalFollowBtn();
+        $('matchModal').classList.remove('hidden');
+      }
+
+      function updateModalFollowBtn() {
+        if (!activeModalMatch) return;
+        const followed = Boolean(state.followed[activeModalMatch.id]);
+        $('modalFollowLabel').textContent = followed ? 'إلغاء التنبيه' : 'تفعيل تنبيه المباراة';
+        $('modalFollowBtn').style.background = followed ? 'var(--k-gold)' : 'var(--k-accent)';
+        $('modalFollowBtn').style.color = followed ? '#14110A' : 'var(--k-accent-fg)';
+      }
+
+      // ---------- Navigation ----------
+      function navigate(view) {
+        activeView = view;
+        ['matches', 'standings', 'alerts', 'settings'].forEach((v) => $(`view-${v}`).classList.toggle('hidden', v !== view));
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.nav === view));
+        if (view === 'standings') loadStandings(activeStandingsLeague);
+        if (view === 'alerts') renderAlerts();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function switchScope(scope) {
+        activeScope = scope;
+        renderMatches();
+        if (!allMatchesCache[scope]) {
+          loadMatches(scope);
+        }
+      }
+
+      // ---------- Event Wiring ----------
+      document.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.nav)));
+      document.querySelectorAll('.scope-btn').forEach((b) => b.addEventListener('click', () => switchScope(b.dataset.scope)));
+
+      $('refreshBtn').addEventListener('click', () => {
+        if (activeView === 'standings') loadStandings(activeStandingsLeague, true);
+        else loadMatches(activeScope, true);
+      });
+
+      $('themeToggleBtn').addEventListener('click', () => {
+        const order = ['auto', 'dark', 'light'];
+        state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+        saveState();
+        applyTheme();
+      });
+
+      document.querySelectorAll('.theme-opt').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.theme = b.dataset.settheme;
+          saveState();
+          applyTheme();
+        });
+      });
+
+      $('toggleArabicNamesBtn').addEventListener('click', () => {
+        state.arabicNames = !state.arabicNames;
+        saveState();
+        applyTheme();
+        renderMatches();
+        if (activeView === 'standings') renderStandings(activeStandingsLeague);
+      });
+
+      $('leadTimeSelect').addEventListener('change', (e) => {
+        state.leadMinutes = Number(e.target.value);
+        saveState();
+        showToast(`سيتم التنبيه قبل الماتش بـ ${state.leadMinutes} دقيقة`);
+      });
+
+      $('chkAlertGoals').addEventListener('change', (e) => { state.alertGoals = e.target.checked; saveState(); });
+      $('chkAlertKickoff').addEventListener('change', (e) => { state.alertKickoff = e.target.checked; saveState(); });
+      $('chkAlertFT').addEventListener('change', (e) => { state.alertFT = e.target.checked; saveState(); });
+
+      $('enableNotifBtn').addEventListener('click', () => requestNotifPermission());
+      $('testNotifBtn').addEventListener('click', async () => {
+        await requestNotifPermission();
+        sendNotification('كورتي — تجربة تنبيه', 'إشعارات الماتشات والأهداف شغالة تمام على موبايلك!', 'koorati_test');
+      });
+
+      $('clearCacheBtn').addEventListener('click', () => {
+        localStorage.removeItem(TSDB_CACHE_KEY);
+        allMatchesCache = {};
+        standingsCache = {};
+        showToast('تم مسح الكاش — جاري التحديث');
+        loadMatches(activeScope, true);
+      });
+
+      $('modalCloseBtn').addEventListener('click', () => $('matchModal').classList.add('hidden'));
+      $('matchModal').addEventListener('click', (e) => { if (e.target === $('matchModal')) $('matchModal').classList.add('hidden'); });
+      $('modalFollowBtn').addEventListener('click', () => { if (activeModalMatch) toggleFollowMatch(activeModalMatch); });
+      $('modalCalendarBtn').addEventListener('click', () => { if (activeModalMatch) downloadIcs(activeModalMatch); });
+
+      // PWA Install Prompt & Service Worker
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        $('installBtn').classList.remove('hidden');
+      });
+      $('installBtn').addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        try { await deferredPrompt.userChoice; } catch {}
+        deferredPrompt = null;
+        $('installBtn').classList.add('hidden');
+      });
+
+      // ---------- Init ----------
+      applyTheme();
+      renderLeaguePills();
+      renderAlertsBadge();
+      loadMatches('today');
+
+      // Auto-refresh live scores & check match notifications every 60s while active
+      setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          loadMatches(activeScope, false);
+        }
+      }, 60 * 1000);
+    })();
+  </script>
+</body>
+</html>
